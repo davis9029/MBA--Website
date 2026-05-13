@@ -1,0 +1,95 @@
+@import url('https://fonts.googleapis.com/css2?family=Questrial&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Questrial", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Questrial", sans-serif;
+  --font-serif: "Questrial", serif;
+  
+  --color-brand-blue: #0066FF;
+  --color-brand-cyan: #5de0e6;
+  --color-brand-dark: #050505;
+  --color-sapphire-dark: #020617;
+}
+
+@keyframes shine {
+  0% { left: -100%; }
+  20% { left: 100%; }
+  100% { left: 100%; }
+}
+
+@keyframes flow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  animation: marquee 30s linear infinite;
+}
+
+.animate-shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.animate-shine::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(255, 255, 255, 0.3),
+    transparent
+  );
+  transform: skewX(-25deg);
+  animation: shine 4s infinite;
+}
+
+.animate-flow-bg {
+  background: linear-gradient(-45deg, #020617, #004aad, #020617, #001a3d);
+  background-size: 400% 400%;
+  animation: flow 10s ease infinite;
+}
+
+.glass-header {
+  background: rgba(255, 255, 255, 0.75) !important;
+  backdrop-filter: blur(40px) !important;
+  -webkit-backdrop-filter: blur(40px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.4) !important;
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.header-hidden {
+  transform: translate(-50%, -150%) !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+@layer base {
+  body {
+    @apply bg-brand-dark text-white font-sans antialiased;
+  }
+}
+
+.glow-blue {
+  box-shadow: 0 0 20px rgba(0, 102, 255, 0.4);
+}
+
+.text-glow {
+  text-shadow: 0 0 10px rgba(0, 102, 255, 0.5);
+}
+
+.bg-nebula {
+  background: radial-gradient(circle at 50% 0%, rgba(0, 102, 255, 0.15) 0%, transparent 50%),
+              radial-gradient(circle at 100% 50%, rgba(0, 102, 255, 0.1) 0%, transparent 40%);
+}
